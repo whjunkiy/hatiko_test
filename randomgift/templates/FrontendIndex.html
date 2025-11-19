@@ -1,0 +1,20 @@
+{if $product}
+<div class="gift-details">
+    <input type="hidden" name="productId" id="productId" value="{$product.id}" />
+    <h2>{$product.name|escape}</h2>
+    <div class="product-image">
+        <img src="{$product.image.thumb_url_200|escape}" alt="{$product.name|escape}">
+    </div>
+    <p>
+        Чтобы получить подарок, введите email:
+    </p>
+    <p>
+        E-mail: <input type="email" required id="email" />
+    </p>
+    <p>
+        <input type="submit" value="Получить" id="getGift" />
+    </p>
+</div>
+{else}
+<p>К сожалению, в данный момент подарки закончились или не настроены.</p>
+{/if}

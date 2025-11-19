@@ -1,0 +1,60 @@
+<style>
+    #roll {
+        color: white;
+        background-color: #294ecb;
+    }
+</style>
+
+<h1>Подарок для вас!</h1>
+<button id="roll">Крутить</button>
+<div id="sendfrom">
+
+</div>
+
+
+<script>
+    let getGift = () => {
+        let giftId = $('#productId').value;
+        let email = $('#email').value;
+
+        $.ajax({
+            method: 'GET',
+            url: '/shop/randomgift/send/?action=get&giftId='+giftId+'&email='+email,
+            global: false,
+            dataType: 'html',
+            cache: false
+        }).done(function(resp) {
+            console.log(resp);
+            $('#sendfrom').html('Отправлено!');
+        }).fail(function(data) {
+            console.log(data);
+            alert('Error!');
+        });
+    }
+
+    let rollGift = () => {
+        $.ajax({
+            method: 'GET',
+            url: '/shop/randomgift/send/?action=roll',
+            global: false,
+            dataType: 'html',
+            cache: false
+        }).done(function(response) {
+            console.log(response);
+            let result = JSON.parse(response);
+
+            $('#sendfrom').html(result.data.result);
+            $('#roll').hide();
+            $('#getGift').on('click', () => {
+                getGift();
+            });
+        }).fail(function(data) {
+            console.log(data);
+            alert('Error!');
+        });
+    }
+
+    $('#roll').on('click', () => {
+        rollGift();
+    });
+</script>

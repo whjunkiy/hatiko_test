@@ -1,0 +1,33 @@
+{include file="../../../../../templates/actions/plugins/PluginsSettings.html"}
+
+<style>
+
+    input[type='submit'], input[type='checkbox'], button, label {
+        cursor: pointer;
+    }
+
+    #plugins-settings-form .field:first-of-type > .value {
+        padding: 0.5rem;
+        border: 1px solid transparent;
+        -webkit-border-radius: 0.25rem;
+        border-radius: 0.25rem;
+
+        -webkit-transition: all 200ms linear;
+        -moz-transition: all 200ms linear;
+        -ms-transition: all 200ms linear;
+        -o-transition: all 200ms linear;
+        transition: all 200ms linear;
+    }
+
+    #plugins-settings-form .field > .value.is-active {
+        background: rgba(123, 123, 123, 0.1);
+        border-color: rgba(123, 123, 123, 0.1);
+    }
+
+    .is-wa2 #plugins-settings-form .field > .value:not(:first-child) {
+        display: block;
+    }
+</style>
+
+<script type="text/javascript">
+</script>
